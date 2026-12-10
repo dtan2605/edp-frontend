@@ -8,7 +8,7 @@ import { hslId } from '../recipeEdit'
 import { lookSize, MAX_EFFECTS } from '../effectsEdit'
 import { interpret, proposalsFrom, type AiProp, type Change, type Ctx, type EffectProposal, type Proposal } from './interpret'
 import { EFFECT_COLORS, EFFECT_DIRECTIONS, EFFECT_PRESET_PHRASES, EFFECT_SMALL, EFFECT_VERBS, STEP, type CmdProp } from './lexicon'
-import presetData from '../../../../themes/effect-presets.json'
+import presetData from '../../../themes/effect-presets.json'
 
 /** Mức → hệ số nhân bước: ±1 nhẹ (×0,5), ±2 vừa (×1), ±3 mạnh (×2). Đọc từ `themes/effect-presets.json` (mục `ai_level_factor`). */
 export const LEVEL_FACTOR_AI: Record<number, number> = presetData.ai_level_factor

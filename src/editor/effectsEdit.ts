@@ -1,5 +1,5 @@
 import type { Recipe, SliderSpec } from './recipeEdit'
-import presetData from '../../../themes/effect-presets.json'
+import presetData from '../../themes/effect-presets.json'
 
 /**
  * Hiệu ứng ánh sáng (spec GĐ1d10a mục 2, 3, 5; Task 5a): ngăn xếp `Recipe.effects`, tối đa 12, thứ tự mảng là thứ tự áp.

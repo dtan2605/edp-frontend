@@ -1,0 +1,107 @@
+{
+  "_ghi_chu": "Báº£ng máº«u hiá»‡u á»©ng dÃ¹ng chung TS vÃ  Rust (GÄ1d18 Task 1). GiÃ¡ trá»‹ nguyÃªn vÄƒn tá»« web/src/editor/effectsEdit.ts, commands/lexicon.ts, commands/aiEdits.ts trÆ°á»›c khi chuyá»ƒn; khÃ´ng Ä‘á»•i sá»‘ nÃ o. Cá»¥m tá»« nháº­n diá»‡n (phrases) váº«n á»Ÿ lexicon.ts.",
+  "presets": [
+    { "id": "sunlight", "group": "light", "name": "Sunlight", "body": { "type": "linear", "opacity": 100, "intensity": 30, "blend": "add", "color": { "hue": 38, "sat": 55, "value": 100 }, "shape": { "angle": 45, "reach": 60 } } },
+    { "id": "rim", "group": "light", "name": "Rim light", "body": { "type": "rim", "opacity": 100, "intensity": 80, "blend": "add", "color": { "hue": 35, "sat": 55, "value": 100 }, "shape": { "angle": 60, "width": 15, "spread": 80, "follow": 55 }, "mask": { "type": "subject", "invert": false, "feather": 20, "expand": 0 } } },
+    { "id": "halo", "group": "light", "name": "Halo", "body": { "type": "halo", "opacity": 100, "intensity": 30, "blend": "add", "color": { "hue": 35, "sat": 55, "value": 100 }, "shape": { "angle": 45, "size": 50, "directional": 70 }, "mask": { "type": "subject", "invert": false, "feather": 20, "expand": 0 } } },
+    { "id": "spotlight", "group": "light", "name": "Spotlight", "body": { "type": "radial", "opacity": 100, "intensity": 60, "blend": "relight", "color": { "hue": 40, "sat": 30, "value": 100 }, "shape": { "x": 50, "y": 30, "radius": 35, "softness": 70, "follow": 60 } } },
+    { "id": "leak", "group": "light", "name": "Light leak", "body": { "type": "radial", "opacity": 100, "intensity": 30, "blend": "screen", "color": { "hue": 18, "sat": 85, "value": 100 }, "shape": { "x": 5, "y": 40, "radius": 55, "softness": 90 } } },
+    { "id": "flare", "group": "light", "name": "Lens flare", "body": { "type": "flare", "opacity": 100, "intensity": 50, "blend": "add", "color": { "hue": 40, "sat": 25, "value": 100 }, "shape": { "x": 80, "y": 15, "size": 50, "streak": 40, "ghosts": 40 } } },
+    { "id": "vignette", "group": "look", "name": "Vignette", "body": { "type": "radial", "opacity": 100, "intensity": 50, "blend": "multiply", "color": { "hue": 0, "sat": 0, "value": 0 }, "shape": { "x": 50, "y": 50, "radius": 80, "softness": 70, "invert": true } } },
+    { "id": "fade", "group": "look", "name": "Fade", "body": { "type": "uniform", "opacity": 100, "intensity": 30, "blend": "screen", "color": { "hue": 0, "sat": 0, "value": 20 }, "shape": {} } },
+    { "id": "gradient", "group": "look", "name": "Color gradient", "body": { "type": "linear", "opacity": 100, "intensity": 30, "blend": "normal", "color": { "hue": 210, "sat": 50, "value": 60 }, "shape": { "angle": 0, "reach": 60 } } },
+    { "id": "grain", "group": "look", "name": "Grain", "body": { "type": "grain", "opacity": 100, "intensity": 50, "blend": "add", "color": { "hue": 35, "sat": 50, "value": 100 }, "shape": { "size": 30, "amount": 40 } } },
+    { "id": "glow", "group": "light", "name": "Glow", "body": { "type": "glow", "opacity": 100, "intensity": 60, "blend": "add", "color": { "hue": 40, "sat": 15, "value": 100 }, "shape": { "radius": 30, "threshold": 50 } } },
+    { "id": "halation", "group": "light", "name": "Halation", "body": { "type": "halation", "opacity": 100, "intensity": 30, "blend": "add", "color": { "hue": 12, "sat": 85, "value": 100 }, "shape": { "radius": 40, "threshold": 80 } } },
+    { "id": "rays", "group": "light", "name": "Light rays", "body": { "type": "rays", "opacity": 100, "intensity": 70, "blend": "add", "color": { "hue": 45, "sat": 25, "value": 100 }, "shape": { "x": 80, "y": 15, "length": 50, "threshold": 60 } } },
+    { "id": "mist", "group": "light", "name": "Mist", "body": { "type": "linear", "opacity": 100, "intensity": 25, "blend": "normal", "color": { "hue": 0, "sat": 0, "value": 100 }, "shape": { "angle": 180, "reach": 80 } } },
+    { "id": "goldenhour", "group": "light", "name": "Golden hour", "body": { "type": "linear", "opacity": 100, "intensity": 70, "blend": "relight", "color": { "hue": 32, "sat": 70, "value": 100 }, "shape": { "angle": 60, "follow": 60 } } },
+    { "id": "bluehour", "group": "light", "name": "Blue hour", "body": { "type": "linear", "opacity": 100, "intensity": 30, "blend": "screen", "color": { "hue": 220, "sat": 55, "value": 100 }, "shape": { "angle": 0 } } },
+    { "id": "soft", "group": "look", "name": "Soft focus", "body": { "type": "soft", "opacity": 100, "intensity": 30, "blend": "add", "color": { "hue": 35, "sat": 50, "value": 100 }, "shape": { "radius": 25 } } },
+    { "id": "bgblur", "group": "look", "name": "Background blur", "body": { "type": "blur", "opacity": 100, "intensity": 100, "blend": "add", "color": { "hue": 35, "sat": 50, "value": 100 }, "shape": { "radius": 40 }, "mask": { "type": "background", "invert": false, "feather": 15, "expand": 0 } } },
+    { "id": "chroma", "group": "look", "name": "Chromatic aberration", "body": { "type": "chroma", "opacity": 100, "intensity": 40, "blend": "add", "color": { "hue": 35, "sat": 50, "value": 100 }, "shape": {} } },
+    { "id": "moody", "group": "look", "name": "Moody tint", "body": { "type": "uniform", "opacity": 100, "intensity": 40, "blend": "multiply", "color": { "hue": 215, "sat": 35, "value": 85 }, "shape": {} } }
+  ],
+  "looks": {
+    "sunlight": {
+      "prefix": "Sunlight ",
+      "parts": [
+        { "name": "Sunlight light", "body": { "type": "radial", "opacity": 100, "intensity": 100, "blend": "relight", "color": { "hue": 32, "sat": 70, "value": 100 }, "shape": { "x": 88, "y": 0, "radius": 100, "softness": 100, "follow": 75 } } },
+        { "name": "Sunlight shade", "body": { "type": "radial", "opacity": 100, "intensity": 35, "blend": "multiply", "color": { "hue": 220, "sat": 20, "value": 85 }, "shape": { "x": 88, "y": 0, "radius": 100, "softness": 100, "invert": true } } },
+        { "name": "Sunlight glow", "body": { "type": "glow", "opacity": 100, "intensity": 30, "blend": "add", "color": { "hue": 38, "sat": 45, "value": 100 }, "shape": { "radius": 30, "threshold": 60 } } }
+      ]
+    },
+    "backlight": {
+      "prefix": "Backlight ",
+      "parts": [
+        { "name": "Backlight rim", "body": { "type": "rim", "opacity": 100, "intensity": 100, "blend": "relight", "color": { "hue": 35, "sat": 55, "value": 100 }, "shape": { "angle": 60, "width": 15, "spread": 80, "follow": 20 }, "mask": { "type": "subject", "invert": false, "feather": 20, "expand": 0 } } },
+        { "name": "Backlight sheen", "body": { "type": "rim", "opacity": 100, "intensity": 30, "blend": "add", "color": { "hue": 38, "sat": 40, "value": 100 }, "shape": { "angle": 60, "width": 10, "spread": 85, "follow": 30 }, "mask": { "type": "subject", "invert": false, "feather": 20, "expand": 0 } } },
+        { "name": "Backlight halo", "body": { "type": "halo", "opacity": 100, "intensity": 80, "blend": "relight", "color": { "hue": 35, "sat": 55, "value": 100 }, "shape": { "angle": 60, "size": 50, "directional": 70, "follow": 40 }, "mask": { "type": "subject", "invert": false, "feather": 20, "expand": 0 } } },
+        { "name": "Backlight sun", "body": { "type": "radial", "opacity": 100, "intensity": 80, "blend": "relight", "color": { "hue": 32, "sat": 70, "value": 100 }, "shape": { "x": 88, "y": 0, "radius": 100, "softness": 100, "follow": 75 } } },
+        { "name": "Backlight glow", "body": { "type": "glow", "opacity": 100, "intensity": 30, "blend": "add", "color": { "hue": 38, "sat": 45, "value": 100 }, "shape": { "radius": 30, "threshold": 60 } } }
+      ]
+    },
+    "leaf": {
+      "prefix": "Leaf ",
+      "parts": [
+        { "name": "Leaf light", "body": { "type": "dapple", "opacity": 100, "intensity": 100, "blend": "relight", "color": { "hue": 32, "sat": 70, "value": 100 }, "shape": { "angle": 60, "follow": 10, "density": 70, "size": 30 } } },
+        { "name": "Leaf shade", "body": { "type": "dapple", "opacity": 100, "intensity": 15, "blend": "multiply", "color": { "hue": 220, "sat": 20, "value": 85 }, "shape": { "angle": 60, "invert": true, "density": 70, "size": 30 } } }
+      ]
+    },
+    "window": {
+      "prefix": "Window ",
+      "parts": [
+        { "name": "Window light", "body": { "type": "window", "opacity": 100, "intensity": 100, "blend": "relight", "color": { "hue": 32, "sat": 70, "value": 100 }, "shape": { "angle": 60, "follow": 40 } } },
+        { "name": "Window shade", "body": { "type": "window", "opacity": 100, "intensity": 40, "blend": "multiply", "color": { "hue": 220, "sat": 20, "value": 85 }, "shape": { "angle": 60, "invert": true } } }
+      ]
+    },
+    "shafts": {
+      "prefix": "Light shafts",
+      "parts": [
+        { "name": "Light shafts", "body": { "type": "shafts", "opacity": 100, "intensity": 60, "blend": "add", "color": { "hue": 42, "sat": 28, "value": 100 }, "shape": { "x": 88, "y": 0, "follow": 40, "size": 30 } } }
+      ]
+    }
+  },
+  "colors": [
+    { "name": "warm", "hue": 35, "sat": 55 },
+    { "name": "cool", "hue": 210, "sat": 40 },
+    { "name": "yellow", "hue": 50, "sat": 70 },
+    { "name": "orange", "hue": 25, "sat": 80 },
+    { "name": "pink", "hue": 330, "sat": 45 },
+    { "name": "blue", "hue": 215, "sat": 60 },
+    { "name": "green", "hue": 120, "sat": 45 },
+    { "name": "red", "hue": 0, "sat": 75 },
+    { "name": "purple", "hue": 280, "sat": 50 }
+  ],
+  "steps": {
+    "exposure": 0.3,
+    "temp": 15,
+    "kelvin": 400,
+    "saturation": 20,
+    "vibrance": 20,
+    "contrast": 15,
+    "highlights": 20,
+    "shadows": 20,
+    "hslSat": 25,
+    "tint": 10,
+    "whites": 20,
+    "blacks": 20,
+    "clarity": 20,
+    "hslHue": 15,
+    "hslLum": 20
+  },
+  "effect_step": 20,
+  "sun": {
+    "top": { "angle": 0, "x": 50, "y": 0 },
+    "top_right": { "angle": 45, "x": 88, "y": 0 },
+    "right": { "angle": 90, "x": 100, "y": 35 },
+    "bottom_right": { "angle": 135, "x": 88, "y": 100 },
+    "bottom": { "angle": 180, "x": 50, "y": 100 },
+    "bottom_left": { "angle": 225, "x": 12, "y": 100 },
+    "left": { "angle": 270, "x": 0, "y": 35 },
+    "top_left": { "angle": 315, "x": 12, "y": 0 }
+  },
+  "ai_level_factor": { "1": 0.5, "2": 1, "3": 2 },
+  "ai_backlight_scale": { "slight": 0.6, "moderate": 1, "strong": 1.3 }
+}
+

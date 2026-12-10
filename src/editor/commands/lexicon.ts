@@ -5,7 +5,7 @@
  */
 import type { HslBand } from '../recipeEdit'
 import type { PresetId } from '../effectsEdit'
-import presetData from '../../../../themes/effect-presets.json'
+import presetData from '../../../themes/effect-presets.json'
 
 export type CmdRegion = 'skin' | 'background' | 'subject' | 'clothes' | 'whole'
 export type CmdProp = 'exposure' | 'temp' | 'saturation' | 'vibrance' | 'contrast' | 'highlights' | 'shadows'
