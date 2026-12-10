@@ -16,6 +16,13 @@ export class ApiError extends Error {
 type Listener = () => void
 const listeners: Record<'unauthorized' | 'passwordChange', Set<Listener>> = { unauthorized: new Set(), passwordChange: new Set() }
 
+const apiOrigin = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/$/, '') ?? ''
+
+/** Builds an API URL while keeping local development on the Vite proxy. */
+export function apiUrl(path: string): string {
+  return apiOrigin ? `${apiOrigin}${path}` : path
+}
+
 /** Đăng ký nghe sự kiện; trả hàm hủy đăng ký. */
 export function onApiEvent(name: 'unauthorized' | 'passwordChange', fn: Listener): () => void {
   listeners[name].add(fn)
@@ -42,7 +49,7 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   let res: Response
   try {
-    res = await fetch(path, { method, headers, credentials: 'same-origin', body: body === undefined ? undefined : JSON.stringify(body) })
+    res = await fetch(apiUrl(path), { method, headers, credentials: apiOrigin ? 'include' : 'same-origin', body: body === undefined ? undefined : JSON.stringify(body) })
   } catch {
     throw new ApiError('NETWORK', 0)
   }

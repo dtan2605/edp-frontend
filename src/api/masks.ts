@@ -1,4 +1,4 @@
-import { ApiError, errorFrom } from './http'
+import { ApiError, apiUrl, errorFrom } from './http'
 import { decodeMasks, decodeObjectMask, decodeProxy, type Masks, type ObjectMask, type Proxy } from '../editor/f16'
 
 const enc = encodeURIComponent
@@ -6,7 +6,7 @@ const enc = encodeURIComponent
 async function getBinary(path: string, accept204 = false, signal?: AbortSignal): Promise<ArrayBuffer | null> {
   let res: Response
   try {
-    res = await fetch(path, { method: 'GET', credentials: 'same-origin', signal })
+    res = await fetch(apiUrl(path), { method: 'GET', credentials: apiUrl(path) === path ? 'same-origin' : 'include', signal })
   } catch {
     throw new ApiError('NETWORK', 0)
   }

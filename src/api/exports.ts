@@ -1,4 +1,4 @@
-import { api } from './http'
+import { api, apiUrl } from './http'
 
 export type ExportFormat = 'jpeg' | 'png8' | 'png16' | 'webp' | 'tiff16'
 export type ColorSpace = 'srgb' | 'display_p3' | 'adobe_rgb' | 'prophoto' | 'rec2020'
@@ -46,6 +46,6 @@ export interface ExportStarted {
 
 export const createExport = (body: ExportBody) => api<ExportStarted>('POST', '/v1/exports', body)
 export const getExport = (id: string) => api<ExportInfo>('GET', `/v1/exports/${encodeURIComponent(id)}`)
-export const downloadUrl = (id: string) => `/v1/exports/${encodeURIComponent(id)}/download`
+export const downloadUrl = (id: string) => apiUrl(`/v1/exports/${encodeURIComponent(id)}/download`)
 
 export const isExportFinished = (e: ExportInfo) => e.status !== 'running' && e.status !== 'packing'

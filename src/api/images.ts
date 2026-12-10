@@ -1,4 +1,4 @@
-import { api, ApiError, errorFrom } from './http'
+import { api, apiUrl, ApiError, errorFrom } from './http'
 
 export type ImageStatus = 'queued' | 'processing' | 'ready' | 'failed'
 
@@ -36,7 +36,7 @@ export const listImages = (limit: number, cursor?: string | null) =>
 export const getImage = (id: string) => api<ImageItem>('GET', `/v1/images/${encodeURIComponent(id)}`)
 export const deleteImage = (id: string) => api<void>('DELETE', `/v1/images/${encodeURIComponent(id)}`)
 export const retryImage = (id: string) => api<ImageItem>('POST', `/v1/images/${encodeURIComponent(id)}/retry`)
-export const thumbnailUrl = (id: string) => `/v1/images/${encodeURIComponent(id)}/thumbnail`
+export const thumbnailUrl = (id: string) => apiUrl(`/v1/images/${encodeURIComponent(id)}/thumbnail`)
 
 export type UploadOutcome = { image: ImageItem } | { error: { code: string } }
 
@@ -47,7 +47,7 @@ export type UploadOutcome = { image: ImageItem } | { error: { code: string } }
 export function uploadFile(file: File, onProgress: (fraction: number) => void, signal?: AbortSignal): Promise<UploadOutcome> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
-    xhr.open('POST', '/v1/images')
+    xhr.open('POST', apiUrl('/v1/images'))
     xhr.withCredentials = true
     xhr.setRequestHeader('X-EDP-Request', '1')
     xhr.upload.onprogress = (e) => {
