@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Vite/build output
+dist/
+coverage/
+.vite/
+
+# Rust/WASM generated output
+target/
+wasm-pack.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Playwright/Vitest reports
+playwright-report/
+test-results/
+blob-report/
+
+# Logs/caches
+*.log
+*.tsbuildinfo
+
+# IDE/OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+

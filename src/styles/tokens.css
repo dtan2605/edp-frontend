@@ -1,0 +1,41 @@
+/* Biến thiết kế (spec GĐ1d6a mục 4.4). Nền xám trung tính (R=G=B) để không ngả màu khi đánh giá ảnh; một màu nhấn. Thành phần chỉ dùng biến, không dùng giá trị màu thô. */
+:root {
+  color-scheme: dark;
+
+  --bg: #161616;
+  --surface: #1f1f1f;
+  --surface-2: #282828;
+  --border: #3a3a3a;
+  --border-strong: #757575;
+  --text: #ededed;
+  --text-muted: #a3a3a3;
+
+  --accent: #5aa9e6;
+  --on-accent: #0b0b0b;
+  --accent-soft: rgb(90 169 230 / 16%);
+  --danger: #ef6b6b;
+  --on-danger: #0b0b0b;
+  --success: #5ec08a;
+  --warning: #e5b04a;
+
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --lh: 1.5;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius: 8px;
+  --target: 44px;
+  --shadow: 0 8px 24px rgb(0 0 0 / 45%);
+  --t-fast: 150ms;
+  --t-base: 220ms;
+}
