@@ -1,0 +1,24 @@
+{
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run typecheck && vite build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/v1/:path*",
+      "destination": "https://edp-api.minhthu18.id.vn/v1/:path*"
+    },
+    {
+      "source": "/healthz",
+      "destination": "https://edp-api.minhthu18.id.vn/healthz"
+    },
+    {
+      "source": "/readyz",
+      "destination": "https://edp-api.minhthu18.id.vn/readyz"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
